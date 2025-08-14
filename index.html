@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>❤️</title>
+    <link rel="stylesheet" href="styles/main.css">
+<div class="wallpaper"></div>
+    <div class="content">
+    </div>
+</head>
+<body>
+    <div class="bg_heart">
+        <div class="message"></div>
+        <a href="love.html" class="next-button">pencet aku</a>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="script/main.js"></script>
+<script>
+    function setupMusic() {
+        const music = document.getElementById('backgroundMusic');
+        
+        const isMusicPlaying = localStorage.getItem('musicPlaying') === 'true';
+        const musicCurrentTime = localStorage.getItem('musicCurrentTime') || 0;
+
+        if (isMusicPlaying) {
+            music.currentTime = parseFloat(musicCurrentTime);
+        }
+
+        music.addEventListener('play', () => {
+            localStorage.setItem('musicPlaying', 'true');
+        });
+
+        music.addEventListener('pause', () => {
+            localStorage.setItem('musicPlaying', 'false');
+        });
+
+        setInterval(() => {
+            localStorage.setItem('musicCurrentTime', music.currentTime);
+        }, 1000);
+
+        document.addEventListener('click', function startMusic() {
+            music.play().catch(error => {
+                console.log('Autoplay prevented', error);
+            });
+            document.removeEventListener('click', startMusic);
+        });
+    }
+
+        document.addEventListener('DOMContentLoaded', setupMusic);
+</script>
+
+<audio id="backgroundMusic" loop>
+    <source src="assets/blue.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+</script>
+
+<!-- Tambahkan di dalam <body>, sebelum </body> -->
+<canvas id="lovePhoto" width="400" height="400" style="display:block;margin:0 auto;"></canvas>
+<script>
+const img = new Image();
+img.src = "assets/foto1.jpg";
+img.src = "assets/foto2.jpg";
+img.src = "assets/foto3.jpg";
+img.src = "assets/foto4.jpg";
+img.src = "assets/foto5.jpg";
+img.src = "assets/foto6.jpg"; // Ganti dengan path foto kamu
+
+img.onload = function() {
+    const canvas = document.getElementById('lovePhoto');
+    const ctx = canvas.getContext('2d');
+    let scale = 0.7;
+    let growing = true;
+
+    function drawHeartClip() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.save();
+        ctx.beginPath();
+        // Bentuk hati
+        const x = canvas.width/2, y = canvas.height/2, s = 150 * scale;
+        ctx.moveTo(x, y + s/4);
+        ctx.bezierCurveTo(x - s, y - s/2, x - s, y + s, x, y + s);
+        ctx.bezierCurveTo(x + s, y + s, x + s, y - s/2, x, y + s/4);
+        ctx.closePath();
+        ctx.clip();
+
+        // Gambar foto di dalam hati
+        ctx.drawImage(img, x-s, y-s, s*2, s*2);
+        ctx.restore();
+    }
+
+    function animate() {
+        if (growing) {
+            scale += 0.01;
+            if (scale >= 1) growing = false;
+        } else {
+            scale -= 0.01;
+            if (scale <= 0.7) growing = true;
+        }
+        drawHeartClip();
+        requestAnimationFrame(animate);
+    }
+    animate();
+};
+</script>
+</body>
+</html>
